@@ -1,5 +1,11 @@
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useRef, useState } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import {
   CONTACT_LINKS,
@@ -7,6 +13,7 @@ import {
   SOFTWARES,
   WORK_EXPERIENCE,
 } from '../data/portfolio';
+import { getParallaxRange } from '../utils/parallax';
 import { LanyardCard } from './LanyardCard';
 
 interface AboutSectionProps {
@@ -16,6 +23,28 @@ interface AboutSectionProps {
 export function AboutSection({ onOpenContact }: AboutSectionProps) {
   const prefersReduced = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const aboutRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: aboutRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 170,
+    damping: 26,
+    mass: 0.45,
+  });
+
+  const lanyardParallaxY = useTransform(
+    smoothProgress,
+    [0, 1],
+    getParallaxRange(28, -28, !!prefersReduced)
+  );
+  const bioParallaxY = useTransform(
+    smoothProgress,
+    [0, 1],
+    getParallaxRange(-14, 14, !!prefersReduced)
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -28,16 +57,19 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
   };
 
   return (
-    <section id="about" className="py-14 sm:py-20 border-b border-black/6">
+    <section ref={aboutRef} id="about" className="py-14 sm:py-20 border-b border-black/6 overflow-hidden">
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Hanging Lanyard ID Card */}
-          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+          {/* Left Column: Hanging Lanyard ID Card (Foreground Parallax Plane) */}
+          <motion.div
+            style={{ y: lanyardParallaxY }}
+            className="lg:col-span-4 flex justify-center lg:justify-start"
+          >
             <LanyardCard />
-          </div>
+          </motion.div>
 
-          {/* Right Column: Bio, Experience & Contact/Softwares */}
-          <div className="lg:col-span-8">
+          {/* Right Column: Bio, Experience & Contact/Softwares (Counter-Depth Parallax Plane) */}
+          <motion.div style={{ y: bioParallaxY }} className="lg:col-span-8">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -240,7 +272,7 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
                 </div>
               </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

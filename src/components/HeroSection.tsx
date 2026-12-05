@@ -1,4 +1,12 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { useRef } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
+import { getParallaxRange } from '../utils/parallax';
 
 const HERO_CHARACTER_SRC = '/assets/aistudio/Gemini_Generated_Image_kpeckpeckpeckpec2_0cb9f4f8.jpg';
 
@@ -16,16 +24,42 @@ const LETTERS = [
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.4,
+  });
+
+  const titleY = useTransform(smoothProgress, [0, 1], getParallaxRange(0, -56, !!prefersReduced));
+  const yearY = useTransform(smoothProgress, [0, 1], getParallaxRange(0, -86, !!prefersReduced));
+  const labelY = useTransform(smoothProgress, [0, 1], getParallaxRange(0, -28, !!prefersReduced));
+  const characterY = useTransform(smoothProgress, [0, 1], getParallaxRange(0, 44, !!prefersReduced));
+  const characterScale = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReduced ? [1, 1] : [1, 1.035]
+  );
 
   return (
     <section
+      ref={heroRef}
       id="top"
       className="relative pt-10 sm:pt-14 pb-0 overflow-hidden border-b border-black/5"
     >
       <div className="max-w-[1120px] mx-auto px-4 sm:px-8 flex flex-col items-center">
         {/* Staggered PORTFOLIO '25 Display Lockup */}
         <div className="relative z-20 w-full max-w-[780px] flex flex-col items-center">
-          <div className="relative flex items-center justify-center select-none" aria-label="Portfolio '25">
+          <motion.div
+            style={{ y: titleY }}
+            className="relative flex items-center justify-center select-none"
+            aria-label="Portfolio '25"
+          >
             <h1 className="flex items-baseline justify-center font-black text-[#121212] tracking-tight leading-none">
               {LETTERS.map((item, idx) => (
                 <motion.span
@@ -45,8 +79,9 @@ export function HeroSection() {
               ))}
             </h1>
 
-            {/* '25 Year Stamp */}
+            {/* '25 Year Stamp (faster parallax layer) */}
             <motion.span
+              style={{ y: yearY }}
               initial={prefersReduced ? false : { opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: prefersReduced ? 0 : 0.35 }}
@@ -54,10 +89,11 @@ export function HeroSection() {
             >
               ’25
             </motion.span>
-          </div>
+          </motion.div>
 
           {/* RIZKI AGUNG PAMUNGKAS Signature Label */}
           <motion.div
+            style={{ y: labelY }}
             initial={prefersReduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: prefersReduced ? 0 : 0.3 }}
@@ -69,8 +105,9 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Centered Character Illustration */}
+        {/* Centered Character Illustration (slower foreground-depth parallax layer) */}
         <motion.div
+          style={{ y: characterY, scale: characterScale }}
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: prefersReduced ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}

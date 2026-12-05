@@ -6,11 +6,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about', external: false },
-  { label: 'Experience', href: '#experience', external: false },
-  { label: 'Works', href: '#works', external: false },
-  { label: 'Contact', href: '#contact', external: false },
-  { label: 'MySchool', href: 'https://myschoolsmkmycb.ai.studio/login', external: true },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Works', href: '#works' },
+  { label: 'Contact', href: '#contact' },
+  { label: 'MySchool', href: 'https://myschoolsmkmycb.ai.studio/login' },
 ];
 
 export function Navbar({ onOpenContact }: NavbarProps) {
@@ -36,8 +36,6 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
               className="hover:text-[#121212] transition-colors duration-150 whitespace-nowrap shrink-0 relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#121212] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 after:origin-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212] rounded-sm"
             >
               {link.label}
@@ -77,8 +75,6 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
               onClick={() => setMobileOpen(false)}
               className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#121212] hover:bg-black/5 transition-colors"
             >

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { HeroPortraitSVG } from './HeroPortraitSVG';
+
+const HERO_CHARACTER_SRC = '/assets/aistudio/Gemini_Generated_Image_kpeckpeckpeckpec2_0cb9f4f8.jpg';
 
 const LETTERS = [
   { char: 'P', className: 'translate-y-4 -rotate-6 text-[3.1rem] sm:text-[5.2rem] md:text-[6.8rem]' },
@@ -19,11 +20,11 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative pt-10 sm:pt-14 pb-6 overflow-hidden border-b border-black/5"
+      className="relative pt-10 sm:pt-14 pb-0 overflow-hidden border-b border-black/5"
     >
       <div className="max-w-[1120px] mx-auto px-4 sm:px-8 flex flex-col items-center">
         {/* Staggered PORTFOLIO '25 Display Lockup */}
-        <div className="relative w-full max-w-[780px] flex flex-col items-center">
+        <div className="relative z-20 w-full max-w-[780px] flex flex-col items-center">
           <div className="relative flex items-center justify-center select-none" aria-label="Portfolio '25">
             <h1 className="flex items-baseline justify-center font-black text-[#121212] tracking-tight leading-none">
               {LETTERS.map((item, idx) => (
@@ -60,7 +61,7 @@ export function HeroSection() {
             initial={prefersReduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: prefersReduced ? 0 : 0.3 }}
-            className="w-full max-w-[740px] flex justify-start pl-2 sm:pl-6 mt-11 sm:mt-12 mb-3 sm:mb-0"
+            className="w-full max-w-[740px] flex justify-start pl-2 sm:pl-6 mt-11 sm:mt-12 mb-3 sm:mb-0 relative z-20"
           >
             <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.1em] sm:tracking-[0.12em] text-[#C2AA8A] uppercase">
               Rizki Agung Pamungkas
@@ -68,14 +69,19 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Centered Editorial Portrait */}
+        {/* Centered Character Illustration */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: prefersReduced ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="-mt-6 sm:-mt-28 md:-mt-32 relative z-10 w-full flex justify-center"
+          className="-mt-2 sm:-mt-14 md:-mt-16 relative z-10 w-full flex justify-center mix-blend-multiply"
         >
-          <HeroPortraitSVG />
+          <img
+            src={HERO_CHARACTER_SRC}
+            alt="Ilustrasi karakter 2D Rizki Agung Pamungkas"
+            draggable={false}
+            className="w-full max-w-[330px] sm:max-w-[380px] md:max-w-[410px] h-auto object-contain select-none pointer-events-none"
+          />
         </motion.div>
       </div>
     </section>

@@ -55,15 +55,15 @@ export function HeroSection() {
             </motion.span>
           </div>
 
-          {/* SHOURYA KHANNA Signature Label */}
+          {/* RIZKI AGUNG PAMUNGKAS Signature Label */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: prefersReduced ? 0 : 0.3 }}
-            className="w-full max-w-[660px] flex justify-start pl-3 sm:pl-10 mt-11 sm:mt-12 mb-3 sm:mb-0"
+            className="w-full max-w-[740px] flex justify-start pl-2 sm:pl-6 mt-11 sm:mt-12 mb-3 sm:mb-0"
           >
-            <p className="text-xs sm:text-sm font-extrabold tracking-[0.14em] text-[#C2AA8A] uppercase">
-              Shourya Khanna
+            <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.1em] sm:tracking-[0.12em] text-[#C2AA8A] uppercase">
+              Rizki Agung Pamungkas
             </p>
           </motion.div>
         </div>

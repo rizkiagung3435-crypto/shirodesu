@@ -5,7 +5,7 @@ export function HeroPortraitSVG() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Editorial vector illustration of Shourya Khanna in a tan blazer"
+      aria-label="Editorial vector illustration of Rizki Agung Pamungkas in a tan blazer"
       className="w-full h-auto max-w-[330px] sm:max-w-[360px] mx-auto select-none drop-shadow-[0_14px_24px_rgba(18,18,18,0.06)]"
     >
       <defs>

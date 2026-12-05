@@ -44,9 +44,9 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="text-3xl sm:text-4xl tracking-tight text-[#121212] mb-4">
+              <h2 className="text-2xl sm:text-4xl tracking-tight text-[#121212] mb-4">
                 <span className="font-extrabold">HI, </span>
-                <span className="font-serif italic font-semibold">I’m Shourya</span>
+                <span className="font-serif italic font-semibold">I’m Rizki Agung Pamungkas</span>
               </h2>
 
               <p className="text-[15px] sm:text-base leading-[1.7] text-[#35322F] max-w-[65ch]">

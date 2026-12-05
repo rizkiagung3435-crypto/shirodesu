@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="border-t border-black/8 py-8 mt-6">
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B6661]">
-        <p>© 2025 Shourya Khanna. All rights reserved.</p>
+        <p>© 2025 Rizki Agung Pamungkas. All rights reserved.</p>
 
         <div className="flex items-center gap-6">
           <a

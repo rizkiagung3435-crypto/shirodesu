@@ -22,9 +22,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
-          className="text-base sm:text-lg font-extrabold tracking-tight text-[#121212] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212] rounded-sm"
+          className="text-[15px] sm:text-lg font-extrabold tracking-tight text-[#121212] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212] rounded-sm"
         >
-          Shourya Khanna
+          Rizki Agung Pamungkas
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}

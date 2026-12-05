@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.content-outline-text {
+  color: #FFFFFF;
+  -webkit-text-stroke: 2.5px #CFC7BD;
+  paint-order: stroke fill;
+}
+
+@media (min-width: 768px) {
+  .content-outline-text {
+    -webkit-text-stroke: 3.5px #CFC7BD;
+  }
+}
